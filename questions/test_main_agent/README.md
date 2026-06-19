@@ -31,12 +31,12 @@
 
 ### 1) 일반 배치 실행 (대화형 대기 발생 시 스킵)
 ```powershell
-.\venv312\Scripts\python.exe run_example_questions.py --api test_main_agent
+.\venv312\Scripts\python.exe llm_question_runner.py --api test_main_agent
 ```
 
 ### 2) HITL 대기 시 자동 승인 및 질문 파일 명시적 지정 실행 (추천)
 ```powershell
-.\venv312\Scripts\python.exe run_example_questions.py `
+.\venv312\Scripts\python.exe llm_question_runner.py `
   --api test_main_agent `
   --auto-approve `
   --questions-file questions\test_main_agent\agent_example_questions.txt
@@ -44,7 +44,7 @@
 
 ### 3) 추가 파라미터(예: generation_mode 변경) 지정 실행
 ```powershell
-.\venv312\Scripts\python.exe run_example_questions.py `
+.\venv312\Scripts\python.exe llm_question_runner.py `
   --api test_main_agent `
   --auto-approve `
   --questions-file questions\test_main_agent\agent_example_questions.txt `

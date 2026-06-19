@@ -1,15 +1,15 @@
-# run_example_questions 사용 가이드
+# llm-question-runner 사용 가이드
 
 이 프로젝트는 자연어 질문 파일에서 질문 목록을 순차적으로 읽어, 지정된 FastAPI 백엔드 API 서비스 엔드포인트를 호출하고 최종 생성된 물리 SQL 파일들을 수집 및 저장하는 통합 배치 검증 스크립트입니다.
 
 ---
 
 ## 1. 프로젝트 디렉터리 구조
-- `run_example_questions.py`: 스크립트 핵심 진입점.
-- `config/run_example_questions.yml`: 호출할 대상 API들의 레지스트리 정보(URL, 헬스체크 주소, 요청 형식 등) 및 로깅 환경 정의.
+- `llm_question_runner.py`: 스크립트 핵심 진입점.
+- `config/llm_question_runner.yml`: 호출할 대상 API들의 레지스트리 정보(URL, 헬스체크 주소, 요청 형식 등) 및 로깅 환경 정의.
 - `questions/`: 대상 API 환경에 따라 분류된 질문 셋과 하위 상세 가이드가 위치함.
-  - [dbt-llm-metricflow-sqlglot-fastapi/](file:///c:/Users/superuser/Downloads/code/run_example_questions/questions/dbt-llm-metricflow-sqlglot-fastapi/README.md): SQL 컴파일러 백엔드 직접 호출용 질문 및 가이드.
-  - [test_main_agent/](file:///c:/Users/superuser/Downloads/code/run_example_questions/questions/test_main_agent/README.md): LangGraph/HITL 라우팅 에이전트 호출용 질문 및 가이드.
+  - [dbt-llm-metricflow-sqlglot-fastapi/](file:///c:/Users/superuser/Downloads/code/llm-question-runner/questions/dbt-llm-metricflow-sqlglot-fastapi/README.md): SQL 컴파일러 백엔드 직접 호출용 질문 및 가이드.
+  - [test_main_agent/](file:///c:/Users/superuser/Downloads/code/llm-question-runner/questions/test_main_agent/README.md): LangGraph/HITL 라우팅 에이전트 호출용 질문 및 가이드.
 
 ---
 
@@ -29,12 +29,12 @@
 
 ### 1) 사용 가능한 API 및 통신 상태 확인
 ```powershell
-.\venv312\Scripts\python.exe run_example_questions.py --api-list
+.\venv312\Scripts\python.exe llm_question_runner.py --api-list
 ```
 
 ### 2) 특정 API 및 추가 파라미터를 지정하여 기본 질문 셋 실행
 ```powershell
-.\venv312\Scripts\python.exe run_example_questions.py --api dbt-llm-metricflow-sqlglot-fastapi --params '{\"generation_mode\": \"llm\"}'
+.\venv312\Scripts\python.exe llm_question_runner.py --api dbt-llm-metricflow-sqlglot-fastapi --params '{\"generation_mode\": \"llm\"}'
 ```
 
 ---

@@ -1,8 +1,8 @@
-run_example_questions:
+llm_question_runner:
   default_api: dbt-llm-metricflow-sqlglot-fastapi
   questions_file: questions/dbt-llm-metricflow-sqlglot-fastapi/llm_example_questions.txt
 
 logging:
   level: INFO
-  file: logs/%Y/%m/%Y%m%d_run_example_questions.log
+  file: logs/%Y/%m/%Y%m%d_llm_question_runner.log
 

@@ -43,10 +43,10 @@
 
 실행하는 작업 디렉터리에 따라 경로 지정 방식 및 결과물 저장 위치가 달라집니다. 아래의 예시를 참고하세요.
 
-### 1) `run_example_questions` 프로젝트 디렉터리 기준 실행
-스크립트(`run_example_questions.py`)가 위치한 루트 폴더에서 직접 구동할 때의 명령입니다.
+### 1) `llm-question-runner` 프로젝트 디렉터리 기준 실행
+스크립트(`llm_question_runner.py`)가 위치한 루트 폴더에서 직접 구동할 때의 명령입니다.
 ```powershell
-.\venv312\Scripts\python.exe run_example_questions.py `
+.\venv312\Scripts\python.exe llm_question_runner.py `
   --api dbt-llm-metricflow-sqlglot-fastapi `
   --questions-file questions\dbt-llm-metricflow-sqlglot-fastapi\metricflow_example_questions.txt `
   --params '{\"generation_mode\": \"metricflow\", \"dbt_project\": \"sql_to_semantic_pkg_테스트용\", \"debug\": true}'
@@ -55,9 +55,9 @@
 ### 2) `dbt-llm-metricflow-sqlglot-fastapi` API 디렉터리 기준 실행
 API 백엔드 서버 소스코드가 위치한 형제 폴더에서 상대 경로로 스크립트를 호출할 때의 명령입니다.
 ```powershell
-python ../run_example_questions/run_example_questions.py `
+python ../llm-question-runner/llm_question_runner.py `
   --api dbt-llm-metricflow-sqlglot-fastapi `
-  --questions-file ..\run_example_questions\questions\dbt-llm-metricflow-sqlglot-fastapi\metricflow_example_questions.txt `
+  --questions-file ..\llm-question-runner\questions\dbt-llm-metricflow-sqlglot-fastapi\metricflow_example_questions.txt `
   --params '{\"generation_mode\": \"metricflow\", \"dbt_project\": \"sql_to_semantic_pkg_테스트용\", \"debug\": true}'
 ```
 
@@ -71,10 +71,10 @@ API 서버와 클라이언트 스크립트가 실행되는 작업 디렉터리�
    - API 서버가 구동 중인 디렉터리 기준으로 생성됩니다.
    - API 서버가 `dbt-llm-metricflow-sqlglot-fastapi` 폴더에서 구동 중이므로, 해당 폴더의 `generated_sql\metricflow\*.sql` 경로에 저장됩니다. (sqlglot 최적화 및 컬럼 한글화 적용 완료)
 2. **컴파일 단계 raw SQL (`*.sql`)** *(디버그 모드 `"debug": true` 시에만 생성)*:
-   - 클라이언트 스크립트(`run_example_questions.py`)가 실행되는 디렉터리 기준으로 생성됩니다.
+   - 클라이언트 스크립트(`llm_question_runner.py`)가 실행되는 디렉터리 기준으로 생성됩니다.
    - 스크립트 실행 디렉터리의 `generated_sql\metricflow_tmp\*.sql` 경로에 저장됩니다. (디버그용 최적화 전 순수 MetricFlow SQL)
 3. **CLI 커맨드 질의 (`*.mf`)** *(디버그 모드 `"debug": true` 시에만 생성)*:
-   - 클라이언트 스크립트(`run_example_questions.py`)가 실행되는 디렉터리 기준으로 생성됩니다.
+   - 클라이언트 스크립트(`llm_question_runner.py`)가 실행되는 디렉터리 기준으로 생성됩니다.
    - 스크립트 실행 디렉터리의 `generated_sql\metricflow_tmp\*.mf` 경로에 저장됩니다. (디버그용 CLI 질의 쿼리 명령어)
 
 ```

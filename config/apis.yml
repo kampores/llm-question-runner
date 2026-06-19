@@ -1,4 +1,4 @@
-run_example_questions:
+llm_question_runner:
   apis:
     dbt-llm-metricflow-sqlglot-fastapi:
       url: http://127.0.0.1:8000/generate-sql

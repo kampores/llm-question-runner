@@ -33,7 +33,7 @@ from agent_common.logging_config import ProjectLogger
 
 configure(Path(__file__).resolve().parent / "config")
 ProjectLogger.configure(setting, project_path)
-logger = ProjectLogger.get_logger("scripts.run_example_questions")
+logger = ProjectLogger.get_logger("scripts.llm_question_runner")
 
 
 MODE_GENERATORS = {
@@ -53,7 +53,7 @@ class ExampleSqlGenerator:
         self.skipped = 0
 
         # Load API configurations
-        apis = setting("run_example_questions.apis", {})
+        apis = setting("llm_question_runner.apis", {})
         self.api_name = args.api
         if self.api_name not in apis:
             raise ValueError(f"Unknown API: '{self.api_name}'. Available APIs: {list(apis.keys())}")
@@ -68,7 +68,7 @@ class ExampleSqlGenerator:
             if default_questions_file:
                 self.questions_file = default_questions_file
             else:
-                self.questions_file = str(setting("run_example_questions.questions_file"))
+                self.questions_file = str(setting("llm_question_runner.questions_file"))
         else:
             self.questions_file = args.questions_file
 
@@ -217,7 +217,7 @@ class ExampleSqlGenerator:
 
 def print_api_list() -> None:
     """현재 사용 가능한 API 목록과 활성화 여부를 점검하여 보여준다."""
-    apis = setting("run_example_questions.apis", {})
+    apis = setting("llm_question_runner.apis", {})
     if not apis:
         print("설정된 API가 없습니다.")
         return
@@ -272,7 +272,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "-api",
         "--api",
-        default=str(setting("run_example_questions.default_api", "dbt-llm-metricflow-sqlglot-fastapi")),
+        default=str(setting("llm_question_runner.default_api", "dbt-llm-metricflow-sqlglot-fastapi")),
         help="Target API to send requests to.",
     )
     parser.add_argument(
