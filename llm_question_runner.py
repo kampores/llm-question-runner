@@ -187,9 +187,18 @@ class ExampleSqlGenerator:
                 logger.warning("api_warning question=%s warning=%s", question, warning)
             return
 
-        file_path = response.get("sql_file_path") or "(API did not return sql_file_path)"
-        self.saved += 1
-        logger.info("save generated_by=%s file_path=%s", generated_by, file_path)
+        file_path = response.get("sql_file_path")
+        sql_content = response.get("sql")
+        if file_path and sql_content:
+            local_file = ROOT / file_path
+            local_file.parent.mkdir(parents=True, exist_ok=True)
+            local_file.write_text(sql_content.rstrip() + "\n", encoding="utf-8")
+            self.saved += 1
+            logger.info("save generated_by=%s file_path=%s", generated_by, str(local_file.relative_to(ROOT)))
+        else:
+            self.skipped += 1
+            logger.warning("skip_error: API response does not contain 'sql' or 'sql_file_path'. response=%s", response)
+            return
 
         # 디버그 모드가 활성화되어 있고 MetricFlow 생성 결과인 경우 최적화 전 SQL 및 CLI 쿼리를 metricflow_tmp에 저장
         if debug and generated_by == "metricflow_router":

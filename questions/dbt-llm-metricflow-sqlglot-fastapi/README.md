@@ -65,16 +65,16 @@ python ../llm-question-runner/llm_question_runner.py `
 
 ## 4. 실행 성공 시 생성되는 파일 정보
 
-API 서버와 클라이언트 스크립트가 실행되는 작업 디렉터리에 따라 저장 경로가 각각 다르게 결정됩니다:
+실행이 성공하면 최종 결과물과 디버그 파일이 각각 아래 경로에 생성 및 저장됩니다:
 
 1. **최종 최적화 SQL (`*.sql`)**:
-   - API 서버가 구동 중인 디렉터리 기준으로 생성됩니다.
-   - API 서버가 `dbt-llm-metricflow-sqlglot-fastapi` 폴더에서 구동 중이므로, 해당 폴더의 `generated_sql\metricflow\*.sql` 경로에 저장됩니다. (sqlglot 최적화 및 컬럼 한글화 적용 완료)
+   - **양쪽 모두에 저장됩니다.**
+     - **API 서버 측**: API 서버가 실행 중인 폴더의 `generated_sql\metricflow\*.sql` 경로
+     - **클라이언트 측**: 스크립트(`llm_question_runner.py`)가 구동되는 폴더의 `generated_sql\metricflow\*.sql` 경로
+   - API 응답으로 전달받은 SQL 원문을 클라이언트가 파일로 직접 작성하여 보관하므로, 두 작업 공간 모두에서 결과를 확인하실 수 있습니다.
 2. **컴파일 단계 raw SQL (`*.sql`)** *(디버그 모드 `"debug": true` 시에만 생성)*:
-   - 클라이언트 스크립트(`llm_question_runner.py`)가 실행되는 디렉터리 기준으로 생성됩니다.
-   - 스크립트 실행 디렉터리의 `generated_sql\metricflow_tmp\*.sql` 경로에 저장됩니다. (디버그용 최적화 전 순수 MetricFlow SQL)
+   - 클라이언트 스크립트(`llm_question_runner.py`)가 구동되는 폴더의 `generated_sql\metricflow_tmp\*.sql` 경로에 저장됩니다. (디버그용 최적화 전 순수 MetricFlow SQL)
 3. **CLI 커맨드 질의 (`*.mf`)** *(디버그 모드 `"debug": true` 시에만 생성)*:
-   - 클라이언트 스크립트(`llm_question_runner.py`)가 실행되는 디렉터리 기준으로 생성됩니다.
-   - 스크립트 실행 디렉터리의 `generated_sql\metricflow_tmp\*.mf` 경로에 저장됩니다. (디버그용 CLI 질의 쿼리 명령어)
+   - 클라이언트 스크립트(`llm_question_runner.py`)가 구동되는 폴더의 `generated_sql\metricflow_tmp\*.mf` 경로에 저장됩니다. (디버그용 CLI 질의 쿼리 명령어)
 
 ```
