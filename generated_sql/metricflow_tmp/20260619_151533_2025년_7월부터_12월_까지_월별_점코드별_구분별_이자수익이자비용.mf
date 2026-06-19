@@ -1,0 +1,1 @@
+mf query --metrics interest_income_expense,funding_cost,credit_cost,funding_income --group-by metric_time__month,branch_code,profitability_id__deposit_category --order metric_time,branch_code,profitability_id__deposit_category --where "metric_time >= '2025-07-01' AND metric_time < '2025-12-31'" --limit 20

@@ -1,0 +1,7 @@
+2026-06-12 17:13:51,889 WARNING [scripts.generate_examples] skip_error question=재구매 고객별 주문 횟수와 총 주문 금액을 집계하고 총액 내림차순으로 보여줘 error=HTTP 422: {"detail":"LLM retry SQL rejected: Unknown unqualified column total_spent"}
+2026-06-12 17:13:53,688 INFO [scripts.generate_examples] skip generated_by=external_llm question=주문 금액이 20 이상인 주문 상위 10개를 매장명과 함께 보여줘
+2026-06-12 17:13:57,472 WARNING [scripts.generate_examples] skip_error question=food/drink 상품 타입별 주문 수, 판매 수량, 매출을 집계해줘 error=HTTP 422: {"detail":"LLM retry SQL rejected: Unknown unqualified column total_sales"}
+2026-06-12 17:14:05,043 WARNING [scripts.generate_examples] skip_error question=상하기 쉬운 재료를 사용하는 상품별 재료 수와 총 재료 비용을 보여줘 error=HTTP 422: {"detail":"LLM retry SQL rejected: Question asks for total supply cost, but SQL should sum supply_cost as total_supply_cost.; Question asks for supply count, but SQL should count supply_uuid as supply_count."}
+2026-06-12 17:14:09,393 WARNING [scripts.generate_examples] skip_error question=세율이 0.06 이상인 매장의 일별 주문 수와 총 주문 금액을 보여줘 error=HTTP 422: {"detail":"LLM retry SQL rejected: sqlglot could not parse generated SQL: Expecting ). Line 4, Col: 38.\n  ders AS (\n    SELECT \n        o.ordered_at::date AS order_date,\n        COUNT(o.order_id) AS orders \u001b[4mAS\u001b[0m total_orders,\n        SUM(o.order_total) AS total_order_amount\n    FROM \n        orders o\n    JOIN "}
+2026-06-12 17:14:09,394 INFO [scripts.generate_examples] mode=llm
+2026-06-12 17:14:09,394 INFO [scripts.generate_examples] saved=0 skipped=5

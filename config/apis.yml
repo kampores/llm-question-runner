@@ -1,0 +1,28 @@
+run_example_questions:
+  apis:
+    dbt-llm-metricflow-sqlglot-fastapi:
+      url: http://127.0.0.1:8000/generate-sql
+      health_url: http://127.0.0.1:8000/health
+      description: "FastAPI Backend SQL Generator Service (Port 8000)"
+      request_type: "generate-sql"
+      default_questions: "questions/dbt-llm-metricflow-sqlglot-fastapi/llm_example_questions.txt"
+      dialect: duckdb
+      dbt_project: jaffle-shop
+      response_keys:
+        generated_by: "generated_by"
+        sql_file_path: "sql_file_path"
+        raw_sql: "raw_sql"
+        metricflow_query: "metricflow_query"
+        warnings: "warnings"
+        
+    test_main_agent:
+      url: http://127.0.0.1:8080/query
+      health_url: http://127.0.0.1:8080/health
+      description: "LangGraph Routing Agent Service with HITL (Port 8080)"
+      request_type: "query"
+      default_questions: "questions/test_main_agent/agent_example_questions.txt"
+      response_keys:
+        category: "category"
+        response: "response"
+        session_id: "session_id"
+        is_waiting_clarification: "is_waiting_clarification"
